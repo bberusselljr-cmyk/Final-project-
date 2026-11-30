@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTA | Streetwear Beyond Ordinary</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090909;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --lime: #c5ff39;
+    --black: #090909;
+    --gray: #171717;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #090909;
+    border-bottom: 1px solid #252525;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--lime);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--lime);
+}
+
+.cart-button {
+    background: var(--lime);
+    border: none;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 7%;
+    background: #101010;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    font-size: clamp(55px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    color: var(--lime);
+}
+
+.hero-content p {
+    color: #aaa;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    width: 48%;
+    height: 600px;
+    object-fit: cover;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--lime);
+    color: black;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 80px 7%;
+}
+
+.section-title {
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: #888;
+    margin-bottom: 40px;
+}
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    background: #151515;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+}
+
+.product img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-info h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: var(--lime);
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.add-cart {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--lime);
+    cursor: pointer;
+}
+
+.add-cart:hover {
+    background: var(--lime);
+    color: black;
+}
+
+/* BRAND STORY */
+
+.story {
+    background: #121212;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.story img {
+    width: 48%;
+    height: 480px;
+    object-fit: cover;
+}
+
+.story-text h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.story-text p {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* SERVICES */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service {
+    background: #161616;
+    padding: 35px;
+    border: 1px solid #262626;
+}
+
+.service h3 {
+    color: var(--lime);
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.service p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--lime);
+    color: black;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    margin-bottom: 25px;
+}
+
+.contact .btn {
+    background: black;
+    color: var(--lime);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    background: #050505;
+    text-align: center;
+    color: #777;
+}
+
+footer span {
+    color: var(--lime);
+}
+
+/* SHOPPING CART */
+
+#cart {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 350px;
+    max-width: 90%;
+    height: 100%;
+    background: #151515;
+    padding: 25px;
+    z-index: 200;
+    transition: 0.4s;
+    overflow-y: auto;
+}
+
+#cart.active {
+    right: 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+
+.cart-item button {
+    background: none;
+    color: red;
+    border: none;
+    cursor: pointer;
+}
+
+.cart-total {
+    margin-top: 25px;
+    font-size: 20px;
+    color: var(--lime);
+}
+
+.close-cart {
+    margin-bottom: 25px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 450px;
+    }
+
+    .story {
+        flex-direction: column;
+    }
+
+    .story img {
+        width: 100%;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 55px;
+    }
+
+    .products {
+        gap: 10px;
+    }
+
+    .product img {
+        height: 250px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .story-text h2 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">VANTA.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#story">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="cart-button" onclick="toggleCart()">
+        BAG (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>STREETWEAR<br><span>BEYOND</span><br>ORDINARY.</h1>
+
+        <p>
+            VANTA is built for people who move differently.
+            Bold designs, oversized silhouettes, and street culture
+            inspired by individuality and confidence.
+        </p>
+
+        <a href="#shop" class="btn">Shop the collection</a>
+    </div>
+
+    <img class="hero-image"
+         src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85"
+         alt="Urban streetwear fashion model">
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+    <h2 class="section-title">THE DROP.</h2>
+    <p class="section-subtitle">Street essentials. No ordinary pieces.</p>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80" alt="Oversized graphic streetwear shirt">
+            <div class="product-info">
+                <h3>Oversized VANTA Tee</h3>
+                <p class="price">$35</p>
+                <button class="add-cart" onclick="addToCart('Oversized VANTA Tee',35)">ADD TO BAG</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80" alt="Black streetwear hoodie">
+            <div class="product-info">
+                <h3>Night Shift Hoodie</h3>
+                <p class="price">$65</p>
+                <button class="add-cart" onclick="addToCart('Night Shift Hoodie',65)">ADD TO BAG</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" alt="Streetwear fashion look">
+            <div class="product-info">
+                <h3>Utility Cargo</h3>
+                <p class="price">$55</p>
+                <button class="add-cart" onclick="addToCart('Utility Cargo',55)">ADD TO BAG</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Street style fashion">
+            <div class="product-info">
+                <h3>VANTA Track Set</h3>
+                <p class="price">$90</p>
+                <button class="add-cart" onclick="addToCart('VANTA Track Set',90)">ADD TO BAG</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Graphic streetwear shirt">
+            <div class="product-info">
+                <h3>Urban Graphic Tee</h3>
+                <p class="price">$40</p>
+                <button class="add-cart" onclick="addToCart('Urban Graphic Tee',40)">ADD TO BAG</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=80" alt="Modern urban fashion">
+            <div class="product-info">
+                <h3>District Jacket</h3>
+                <p class="price">$80</p>
+                <button class="add-cart" onclick="addToCart('District Jacket',80)">ADD TO BAG</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80" alt="Streetwear clothing">
+            <div class="product-info">
+                <h3>Shadow Denim</h3>
+                <p class="price">$70</p>
+                <button class="add-cart" onclick="addToCart('Shadow Denim',70)">ADD TO BAG</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80" alt="Fashion cap and streetwear style">
+            <div class="product-info">
+                <h3>VANTA Signature Cap</h3>
+                <p class="price">$25</p>
+                <button class="add-cart" onclick="addToCart('VANTA Signature Cap',25)">ADD TO BAG</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="story" id="story">
+    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="VANTA street fashion editorial">
+
+    <div class="story-text">
+        <h2>WE DON'T FOLLOW.<br>WE CREATE.</h2>
+
+        <p>
+            VANTA is more than clothing. It's a mindset.
+            We believe your style should tell your story without
+            needing permission from anybody.
+        </p>
+
+        <p>
+            From oversized fits to statement graphics, we create
+            pieces for people who are confident enough to be themselves.
+        </p>
+
+        <a href="#services" class="btn">Discover VANTA</a>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <h2 class="section-title">WHAT WE STAND FOR.</h2>
+    <p class="section-subtitle">Our identity. Our culture. Our rules.</p>
+
+    <div class="services">
+        <div class="service">
+            <h3>01 — ORIGINALITY</h3>
+            <p>We create our own lane instead of following everyone else.</p>
+        </div>
+
+        <div class="service">
+            <h3>02 — STREET CULTURE</h3>
+            <p>Inspired by music, art, cities, movement, and everyday life.</p>
+        </div>
+
+        <div class="service">
+            <h3>03 — CONFIDENCE</h3>
+            <p>Wear what represents you. Be unapologetically yourself.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>MAKE YOUR MOVE.</h2>
+    <p>Got questions, ideas, or want to work with VANTA?</p>
+    <a href="mailto:vantastreetwear@example.com" class="btn">CONTACT US</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 <span>VANTA.</span> STREETWEAR BEYOND ORDINARY.</p>
+</footer>
+
+<!-- CART -->
+<div id="cart">
+    <button class="close-cart" onclick="toggleCart()">CLOSE ✕</button>
+    <h2>YOUR BAG</h2>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+        TOTAL: $<span id="cart-total">0</span>
+    </div>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({name: name, price: price});
+    updateCart();
+}
+
+function updateCart() {
+    document.getElementById("cart-count").textContent = cart.length;
+
+    let cartItems = document.getElementById("cart-items");
+    cartItems.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <div>
+                    ${item.name}<br>
+                    $${item.price}
+                </div>
+                <button onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById("cart-total").textContent = total;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function toggleCart() {
+    document.getElementById("cart").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
